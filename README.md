@@ -53,6 +53,12 @@ The Hostel Leave & Visitor Management System (HLVMS) is a web-based application 
 - Visitor management  
 - Role-based access
 
+###  Non-Functional Testing
+- Performance (fast loading)  
+- Security (restricted access)  
+- Usability (easy interface)  
+- Reliability (stable system)  
+
 ---
 ## project structure
 HLVMS/
