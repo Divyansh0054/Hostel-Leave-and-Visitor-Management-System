@@ -1,17 +1,144 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>HLVMS Login</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>HLVMS — Login</title>
 </head>
+
 <body>
 
-<h2>Hostel Leave and Visitor Management System</h2>
+    <div class="page-wrapper">
 
-<form action="backend/login.php" method="POST">
-    <input type="email" name="email" placeholder="Email" required><br><br>
-    <input type="password" name="password" placeholder="Password" required><br><br>
-    <button type="submit">Login</button>
-</form>
+        <!-- Left brand panel -->
+        <div class="brand-panel">
+            <div class="brand-top">
+                <div class="logo-mark">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9.5L12 4L21 9.5V20H15V14H9V20H3V9.5Z" stroke="#378add" stroke-width="1.6"
+                            stroke-linejoin="round" />
+                        <circle cx="12" cy="13" r="2" fill="#378add" opacity="0.7" />
+                    </svg>
+                </div>
+                <h1>Hostel Leave &amp; Visitor Management</h1>
+                <p>A unified platform to manage student leave requests, visitor logs, and hostel operations — all in one
+                    place.</p>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat">
+                    <span class="stat-value">1,240+</span>
+                    <span class="stat-label">Students</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-value">98%</span>
+                    <span class="stat-label">Uptime</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-value">12</span>
+                    <span class="stat-label">Blocks</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right form panel -->
+        <div class="form-panel">
+            <div class="form-header">
+                <p class="eyebrow">Staff &amp; Admin Portal</p>
+                <h2>Welcome back</h2>
+            </div>
+
+            <form action="backend/login.php" method="POST" autocomplete="on">
+
+                <div class="field-group">
+                    <div class="field">
+                        <div class="role-select">
+                            <div class="role-select">
+                                <button type="button" class="role active" data-role="student">Student</button>
+                                <button type="button" class="role" data-role="admin">Admin</button>
+                                <button type="button" class="role" data-role="warden">Warden</button>
+                                <button type="button" class="role" data-role="security">Security</button>
+                            </div>
+                        </div>
+
+                        <!-- Hidden input to send role -->
+                        <input type="hidden" name="role" id="roleInput" value="student">
+                        <label for="email">Email address</label>
+                        <div class="input-wrapper">
+                            <span class="icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7">
+                                    <rect x="2" y="4" width="20" height="16" rx="3" />
+                                    <polyline points="2,4 12,13 22,4" />
+                                </svg>
+                            </span>
+                            <input type="email" id="email" name="email" placeholder="you@institution.edu" required />
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <span class="icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7">
+                                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                                    <path d="M8 11V7a4 4 0 018 0v4" />
+                                </svg>
+                            </span>
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                required />
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" class="forgot-link">Forgot password?</a>
+
+                <button type="submit" class="btn-login">Sign in to Dashboard</button>
+
+            </form>
+
+            <div class="form-footer">
+                <span class="badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    256-bit SSL encrypted
+                </span>
+                <span class="badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    Session timeout: 30 min
+                </span>
+            </div>
+        </div>
+
+    </div>
 
 </body>
+<script>
+    const roles = document.querySelectorAll('.role');
+    const roleInput = document.getElementById('roleInput');
+
+    roles.forEach(button => {
+        button.addEventListener('click', () => {
+
+            // remove active from all
+            roles.forEach(btn => btn.classList.remove('active'));
+
+            // add active to clicked
+            button.classList.add('active');
+
+            // update hidden input
+            roleInput.value = button.getAttribute('data-role');
+        });
+    });
+</script>
+
 </html>
